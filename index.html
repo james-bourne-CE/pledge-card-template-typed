@@ -257,6 +257,15 @@ async function submitPledge(){
         return;
     }
 
+const submitButton =
+    document.querySelector('button');
+
+submitButton.disabled = true;
+
+submitButton.innerHTML =
+    'Submitting...';
+
+
     const payload = {
 
         eventName:
@@ -289,16 +298,12 @@ async function submitPledge(){
 
 if (!response.ok) {
 
-    const errorText = await response.text();
+    submitButton.disabled = false;
 
-    console.log(errorText);
+    submitButton.innerHTML =
+        'Submit Pledge';
 
-    alert(
-        "Error " +
-        response.status +
-        "\n\n" +
-        errorText
-    );
+    alert("Submission failed.");
 
     return;
 }
