@@ -289,7 +289,16 @@ async function submitPledge(){
 
 if (!response.ok) {
 
-    alert("Submission failed.");
+    const errorText = await response.text();
+
+    console.log(errorText);
+
+    alert(
+        "Error " +
+        response.status +
+        "\n\n" +
+        errorText
+    );
 
     return;
 }
